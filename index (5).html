@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b160d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="BHAAG! The Great Sweet Escape — মজার অফলাইন ২ডি স্টিলথ, ছাদে পার্কোর এস্কেপ ও পাল্টা প্র্যাঙ্ক গেম।" />
+  <title>BHAAG! — The Great Sweet Escape</title>
+
+  <!-- অফলাইন PWA ম্যানিফেস্ট -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- কার্টুন গেম ও বাংলা ফন্ট (অফলাইনে নিরাপদ ফলব্যাক ফন্টসহ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- গেমের গ্লসি কার্টুন স্টাইলশিট (ধাপ ৪) -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <noscript>
+    <div style="padding:28px;text-align:center;font-family:sans-serif;background:#23120b;color:#fff7e6;min-height:100vh;">
+      BHAAG! গেমটি খেলার জন্য আপনার ব্রাউজারে JavaScript চালু থাকতে হবে।
+    </div>
+  </noscript>
+
+  <!-- =======================================================
+       ১. মোবাইল পোর্ট্রেট রোটেট নির্দেশনা (ফোন কাত করে খেলার জন্য)
+       ======================================================= -->
+  <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-modal="true" aria-labelledby="rotate-title">
+    <div class="wood-card rotate-card">
+      <div class="rotate-phone-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="8" width="24" height="44" rx="5"></rect>
+          <circle cx="32" cy="45" r="2.2"></circle>
+          <path d="M53 22a20 20 0 0 1-8 25"></path>
+          <polyline points="49 43 45 47 50 51"></polyline>
+        </svg>
+      </div>
+      <h2 id="rotate-title" class="rotate-title">ফোন কাত (Rotate) করুন</h2>
+      <p class="rotate-desc">
+        <strong>BHAAG!</strong> খেলতে সবচেয়ে বেশি মজা লাগবে ল্যান্ডস্কেপ (আড়াআড়ি) মোডে।
+      </p>
+      <div class="rotate-actions">
+        <button id="btn-enter-landscape" class="glossy-btn btn-green" type="button">ফুলস্ক্রিন ও ল্যান্ডস্কেপ</button>
+        <button id="btn-dismiss-rotate" class="glossy-btn btn-wood-sm" type="button">এভাবেই খেলব</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       ২. লোডিং স্ক্রিন (এক ফাইলের ১২টি HD অ্যাসেট ডিকোড)
+       ======================================================= -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <div class="wood-card loader-card">
+      <div class="loader-badge">১০০% অফলাইন • ২ডি অ্যাকশন কমেডি</div>
+      <h1 class="loader-title">BHAAG!</h1>
+      <p class="loader-sub">THE GREAT SWEET ESCAPE</p>
+      <div class="loader-bar-track">
+        <div id="loading-progress-bar" class="loader-bar-fill" style="width: 12%;"></div>
+      </div>
+      <p id="loading-status" class="loader-status">মিষ্টির দোকান ও স্প্রাইট লোড হচ্ছে...</p>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       ৩. মূল গেম স্টেজ (সব স্ক্রিন এর ভেতরে)
+       ======================================================= -->
+  <main id="game-root" class="game-root">
+
+    <!-- ==================== স্ক্রিন ক: টাইটেল ও লবি ==================== -->
+    <section id="screen-title" class="screen screen-title active" aria-label="BHAAG হোম স্ক্রিন">
+      <img id="title-bg-img" class="screen-bg-img" alt="" aria-hidden="true" />
+      <div class="title-vignette" aria-hidden="true"></div>
+
+      <!-- উপরের বার: বামে লোগো, ডানে কয়েন, হাঁড়ি ও সেটিংস -->
+      <header class="title-top-bar">
+        <div class="title-logo-wrap">
+          <img id="title-logo-img" class="title-logo-img" alt="BHAAG! The Great Sweet Escape" />
+        </div>
+
+        <div class="hud-top-right">
+          <div class="stat-pill stat-coins" title="মোট কয়েন">
+            <span class="coin-badge" aria-hidden="true">$</span>
+            <span id="title-coins" class="stat-num">0</span>
+          </div>
+          <div class="stat-pill stat-pots" title="চুরি করা মিষ্টির হাঁড়ি">
+            <span class="pot-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 5h10v2l-1.2 1.2c2.5 1.3 4.2 3.8 4.2 6.8 0 3.6-2.9 6-8 6s-8-2.4-8-6c0-3 1.7-5.5 4.2-6.8L7 7V5z"/>
+                <circle cx="9.5" cy="4.2" r="2.1" fill="#fde047"/>
+                <circle cx="12" cy="3.2" r="2.2" fill="#facc15"/>
+                <circle cx="14.5" cy="4.2" r="2.1" fill="#fde047"/>
+              </svg>
+            </span>
+            <span id="title-pots" class="stat-num">0</span>
+          </div>
+
+          <button id="btn-title-sound" class="wood-icon-btn" type="button" aria-label="সাউন্ড চালু বা বন্ধ" title="সাউন্ড">
+            <svg class="icon-sound-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <button id="btn-title-fullscreen" class="wood-icon-btn" type="button" aria-label="ফুলস্ক্রিন" title="ফুলস্ক্রিন ও ল্যান্ডস্কেপ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- নিচের বার: বামে ডেইলি মিশন ও হেইস্ট ব্যাজ, ডানে শপ, গাইড ও বড় সবুজ PLAY -->
+      <footer class="title-bottom-bar">
+        <div class="title-left-cluster">
+          <div id="title-heist-badge" class="heist-chip">হেইস্ট ১ • বিকেলের মিষ্টির দোকান</div>
+          <div id="daily-mission-card" class="mission-box">
+            <div class="mission-header">
+              <span class="mission-label">DAILY MISSION</span>
+              <span id="daily-mission-text" class="mission-progress-txt">০/৩ হাঁড়ি</span>
+            </div>
+            <div class="mission-track">
+              <div id="daily-mission-fill" class="mission-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-right-cluster">
+          <button id="btn-title-shop" class="glossy-btn btn-wood" type="button">SHOP</button>
+          <button id="btn-title-guide" class="glossy-btn btn-wood" type="button">নিয়ম</button>
+          <button id="btn-play" class="glossy-btn btn-green btn-play-main" type="button">
+            <span>PLAY</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== স্ক্রিন খ: লাইভ গেমপ্লে (ফেজ ১ ও ফেজ ২) ==================== -->
+    <section id="screen-game" class="screen screen-game" aria-label="BHAAG গেমপ্লে">
+      <canvas id="game-canvas" class="game-canvas"></canvas>
+
+      <!-- উপরের গেমপ্লে HUD -->
+      <header id="game-hud-top" class="game-hud-top">
+        <!-- বাম: কয়েন, হাঁড়ি ও কম্বো ব্যাজ -->
+        <div class="game-hud-left">
+          <div class="hud-stats-row">
+            <div class="stat-pill stat-coins">
+              <span class="coin-badge" aria-hidden="true">$</span>
+              <span id="hud-coins" class="stat-num">0</span>
+            </div>
+            <div class="stat-pill stat-pots">
+              <span class="pot-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 5h10v2l-1.2 1.2c2.5 1.3 4.2 3.8 4.2 6.8 0 3.6-2.9 6-8 6s-8-2.4-8-6c0-3 1.7-5.5 4.2-6.8L7 7V5z"/>
+                  <circle cx="12" cy="3.5" r="2.2" fill="#fde047"/>
+                </svg>
+              </span>
+              <span id="hud-pots" class="stat-num">0</span>
+            </div>
+          </div>
+
+          <div id="hud-combo-badge" class="combo-badge hidden">
+            <span id="hud-combo-text">x2 COMBO!</span>
+          </div>
+        </div>
+
+        <!-- মাঝখান: ফেজ ১ স্টিলথ আই মিটার / ফেজ ২ চেজ প্রগ্রেস বার -->
+        <div class="game-hud-center">
+          <!-- ফেজ ১: স্টিলথ আই মিটার -->
+          <div id="hud-stealth-gauge" class="stealth-gauge">
+            <div class="stealth-eye-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                <circle cx="12" cy="12" r="3.2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="stealth-bar-shell">
+              <div id="stealth-meter-fill" class="stealth-meter-fill" style="width: 0%;"></div>
+            </div>
+            <span id="stealth-status-pill" class="stealth-status-pill">নিরাপদ</span>
+          </div>
+
+          <!-- ফেজ ২: ছাদে ধাওয়ার প্রগ্রেস বার -->
+          <div id="hud-chase-progress" class="chase-progress hidden">
+            <div class="chase-track">
+              <div id="chase-track-fill" class="chase-track-fill" style="width: 15%;"></div>
+              <div id="chase-chaser-marker" class="chase-marker marker-chaser" style="left: 4%;" title="দোকানদার">😡</div>
+              <div id="chase-hero-marker" class="chase-marker marker-hero" style="left: 18%;" title="তুমি">🏃</div>
+            </div>
+            <div class="chase-flag-badge" aria-hidden="true">🏁</div>
+          </div>
+        </div>
+
+        <!-- ডান: সাউন্ড ও পজ বাটন -->
+        <div class="game-hud-right">
+          <button id="btn-game-sound" class="wood-icon-btn" type="button" aria-label="সাউন্ড চালু বা বন্ধ" title="সাউন্ড">
+            <svg class="icon-sound-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+          <button id="btn-pause" class="wood-icon-btn" type="button" aria-label="গেম পজ করুন" title="পজ">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+              <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- মাঝখানের নাটকীয় কমেডি কলআউট ("ধর ধর! পালাও!", "x3 কম্বো!") -->
+      <div id="phase-callout" class="phase-callout hidden" aria-live="assertive"></div>
+
+      <!-- ===== নিচের কন্ট্রোল (ফেজ ১: স্নিক ও চুরি) ===== -->
+      <footer id="controls-stealth" class="controls-bar controls-stealth">
+        <div class="ctrl-group ctrl-left">
+          <button id="btn-sneak-left" class="touch-circle btn-arrow" type="button" aria-label="বামে হাঁটুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="btn-sneak-right" class="touch-circle btn-arrow" type="button" aria-label="ডানে হাঁটুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div id="stealth-hint-pill" class="stealth-hint-pill">
+          লাল নজর এড়িয়ে হাঁড়ি চুরি করো — কলসের আড়ালে লুকাও!
+        </div>
+
+        <div class="ctrl-group ctrl-right">
+          <button id="btn-grab" class="touch-circle btn-grab" type="button" aria-label="মিষ্টির হাঁড়ি চুরি করুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 11V6a2 2 0 0 0-4 0v4"></path>
+              <path d="M14 10V4a2 2 0 0 0-4 0v6"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.3L3.3 17a2 2 0 0 1 2.8-2.8L8 16"></path>
+            </svg>
+            <span class="touch-label">GRAB</span>
+          </button>
+          <button id="btn-hide" class="touch-circle btn-hide" type="button" aria-label="মাটির কলসের আড়ালে লুকান">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 10c0-3.5 2.7-6 6-6s6 2.5 6 6c0 2.6-1.4 4.5-1.4 6.5 0 1.4 1.1 2.5 2.4 2.5H5c1.3 0 2.4-1.1 2.4-2.5C7.4 14.5 6 12.6 6 10z"></path>
+              <line x1="8" y1="10" x2="16" y2="10"></line>
+            </svg>
+            <span class="touch-label">HIDE</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- ===== নিচের কন্ট্রোল (ফেজ ২: ছাদে ধাওয়া ও পাল্টা প্র্যাঙ্ক) ===== -->
+      <footer id="controls-chase" class="controls-bar controls-chase hidden">
+        <div class="ctrl-group ctrl-left">
+          <button id="btn-slide" class="touch-circle btn-glass" type="button" aria-label="নিচু হয়ে স্লাইড করুন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="15" cy="6" r="2.2"></circle>
+              <path d="M4 17h12l4-4"></path>
+              <path d="M10 17l3-6 4 2"></path>
+            </svg>
+            <span class="touch-label">SLIDE</span>
+          </button>
+          <button id="btn-dash" class="touch-circle btn-glass btn-dash" type="button" aria-label="টার্বো ড্যাশ">
+            <span id="dash-cooldown-ring" class="cooldown-fill" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span class="touch-label">DASH</span>
+          </button>
+        </div>
+
+        <div class="ctrl-group ctrl-right">
+          <button id="btn-jump" class="touch-circle btn-glass btn-jump" type="button" aria-label="লাফ দিন">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5"></path>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span class="touch-label">JUMP</span>
+          </button>
+          <button id="btn-prank" class="touch-circle btn-prank" type="button" aria-label="পেছনে প্র্যাঙ্ক ট্র্যাপ ফেলুন">
+            <span id="prank-count-badge" class="prank-badge">3</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 16c4 0 7-4 8-10 1 5 4 9 8 10-3 2-6 2-8 0-2 2-5 2-8 0z"></path>
+              <path d="M12 6c.4-1.2 1-2 2-2.5"></path>
+            </svg>
+            <span class="touch-label">PRANK</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== স্ক্রিন গ: সেফ হাউস ও প্র্যাঙ্ক শপ ==================== -->
+    <section id="screen-safehouse" class="screen screen-safehouse" aria-label="সেফ হাউস ও প্র্যাঙ্ক শপ">
+      <img id="safehouse-bg-img" class="screen-bg-img" alt="" aria-hidden="true" />
+      <div class="safehouse-vignette" aria-hidden="true"></div>
+
+      <header class="safehouse-top-bar">
+        <div id="safehouse-heist-info" class="heist-chip">পরবর্তী মিশন: হেইস্ট ১</div>
+
+        <div class="hud-top-right">
+          <div class="stat-pill stat-coins">
+            <span class="coin-badge" aria-hidden="true">$</span>
+            <span id="shop-coins" class="stat-num">0</span>
+          </div>
+          <div class="stat-pill stat-pots">
+            <span class="pot-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 5h10v2l-1.2 1.2c2.5 1.3 4.2 3.8 4.2 6.8 0 3.6-2.9 6-8 6s-8-2.4-8-6c0-3 1.7-5.5 4.2-6.8L7 7V5z"/>
+                <circle cx="12" cy="3.5" r="2.2" fill="#fde047"/>
+              </svg>
+            </span>
+            <span id="shop-pots" class="stat-num">0</span>
+          </div>
+          <button id="btn-shop-sound" class="wood-icon-btn" type="button" aria-label="সাউন্ড চালু বা বন্ধ" title="সাউন্ড">
+            <svg class="icon-sound-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+          <button id="btn-shop-home" class="wood-icon-btn" type="button" aria-label="হোম স্ক্রিনে ফিরুন" title="হোম">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20h14V9.5"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="safehouse-body">
+        <div class="safehouse-left-space">
+          <div id="safehouse-badge" class="safehouse-tag">SAFE HOUSE</div>
+        </div>
+
+        <aside id="prank-shop-panel" class="prank-shop-panel" aria-label="প্র্যাঙ্ক শপ আপগ্রেড">
+          <div class="shop-ribbon">PRANK SHOP</div>
+          <div id="shop-cards-list" class="shop-cards-list">
+            <!-- game-config.js ও app.js থেকে SLIP TRAP, CHILI SMOKE ও TURBO DASH কার্ড লোড হবে -->
+          </div>
+        </aside>
+      </div>
+
+      <footer class="safehouse-bottom-bar">
+        <button id="btn-next-heist" class="glossy-btn btn-green btn-next-heist" type="button">
+          <span>NEXT HEIST</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- =======================================================
+       ৪. মডাল ও ওভারলে (পজ, রেজাল্ট কার্ড, খেলার নিয়ম ও টোস্ট)
+       ======================================================= -->
+
+  <!-- পজ মডাল -->
+  <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="wood-card modal-card">
+      <div class="modal-ribbon" id="pause-title">গেম পজ করা আছে</div>
+      <p class="modal-desc">দোকানদার একটু দম নিচ্ছে! আবার শুরু করবে?</p>
+      <div class="modal-btn-stack">
+        <button id="btn-resume" class="glossy-btn btn-green" type="button">খেলা চালিয়ে যাও</button>
+        <button id="btn-restart-heist" class="glossy-btn btn-wood" type="button">নতুন করে হেইস্ট শুরু</button>
+        <button id="btn-pause-shop" class="glossy-btn btn-wood" type="button">প্র্যাঙ্ক শপে যাও</button>
+        <button id="btn-pause-home" class="glossy-btn btn-wood-sm" type="button">হোম স্ক্রিন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- রেজাল্ট ও ভাইরাল শেয়ার কার্ড মডাল (জিতলে বা ধরা পড়লে) -->
+  <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="wood-card modal-card result-card">
+      <div class="modal-ribbon" id="result-title">দারুণ এস্কেপ!</div>
+
+      <div id="result-stars" class="result-stars" aria-label="স্টার রেটিং">
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+      </div>
+
+      <p id="result-subtitle" class="modal-desc">দোকানদারের ঝাঁটা এড়িয়ে মিষ্টির হাঁড়ি গায়েব করেছ!</p>
+
+      <div class="result-stats-grid">
+        <div class="res-stat-box">
+          <span class="res-stat-label">মিষ্টির হাঁড়ি</span>
+          <strong id="res-pots" class="res-stat-val">0</strong>
+        </div>
+        <div class="res-stat-box">
+          <span class="res-stat-label">সেরা কম্বো</span>
+          <strong id="res-combo" class="res-stat-val">x1</strong>
+        </div>
+        <div class="res-stat-box">
+          <span class="res-stat-label">অর্জিত কয়েন</span>
+          <strong id="res-coins" class="res-stat-val">+0</strong>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btn-result-primary" class="glossy-btn btn-green" type="button">সেফ হাউস ও শপ</button>
+        <button id="btn-result-retry" class="glossy-btn btn-wood" type="button">আবার খেলো</button>
+        <button id="btn-share-card" class="glossy-btn btn-amber" type="button">স্কোর কার্ড সেভ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- খেলার নিয়ম (How To Play) মডাল -->
+  <div id="modal-guide" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="wood-card modal-card guide-card">
+      <div class="modal-ribbon" id="guide-title">কীভাবে খেলবে?</div>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <span class="guide-num">১</span>
+          <div>
+            <strong>চুপিচুপি চুরি (ফেজ ১):</strong> দোকানদারের লাল নজর এড়িয়ে হাঁড়ির কাছে গিয়ে <strong>GRAB</strong> চাপো। দোকানদার ঘুরে তাকালে মাটির কলসের পেছনে <strong>HIDE</strong> চাপো!
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">২</span>
+          <div>
+            <strong>লোভ বনাম ঝুঁকি:</strong> ১ হাঁড়ি নিয়েই বাম দরজা দিয়ে পালাতে পারো, অথবা ভেতরের <strong>গোল্ডেন রসমালাই</strong> নিলে ৩ গুণ কয়েন পাবে!
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="guide-num">৩</span>
+          <div>
+            <strong>ছাদে ধাওয়া ও প্র্যাঙ্ক (ফেজ ২):</strong> টিনের চালে <strong>JUMP</strong>, <strong>SLIDE</strong> ও <strong>DASH</strong> করো। দোকানদার বা কুকুর কাছে এলে <strong>PRANK</strong> চেপে কলার খোসা আর মরিচ ধোঁয়ায় আছাড় খাওয়াও!
+          </div>
+        </div>
+      </div>
+      <p class="guide-keys">কম্পিউটারে: ←/→ হাঁটা • E চুরি • S লুকানো/স্লাইড • Space/↑ জাম্প • Shift ড্যাশ • F প্র্যাঙ্ক</p>
+      <button id="btn-close-guide" class="glossy-btn btn-green" type="button">বুঝেছি, খেলব!</button>
+    </div>
+  </div>
+
+  <!-- শর্ট টোস্ট নোটিফিকেশন -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- =======================================================
+       ৫. গেম স্ক্রিপ্টসমূহ (অল-ইন-ওয়ান অ্যাসেট + মডুলার ইঞ্জিন)
+       ======================================================= -->
+  <script src="./game-assets.js"></script>
+  <script src="./game-config.js"></script>
+  <script src="./audio-fx.js"></script>
+  <script src="./stealth.js"></script>
+  <script src="./chase.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
