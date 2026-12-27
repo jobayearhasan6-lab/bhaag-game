@@ -1,0 +1,1753 @@
+/* =========================================================
+   BHAAG! — The Great Sweet Escape স্টাইলশিট (ধাপ ৪)
+   Warm Hand-Painted Cartoon UI • Glossy Buttons • Landscape-First
+   ========================================================= */
+
+/* ---------- গ্লোবাল কালার ও কার্টুন ডিজাইন টোকেন ---------- */
+:root {
+  --font-display: 'Fredoka', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-bn: 'Hind Siliguri', 'Fredoka', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Safe-area insets (ক্যামেরা নচ ও জেসচার বারের জন্য) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* কনসেপ্ট আর্টের ওয়ার্ম কাঠ, সোনালি, সবুজ ও কোরাল প্যালেট */
+  --bg-deep: #24120a;
+  --wood-outline: #4c230f;
+  --wood-dark: #7a3e19;
+  --wood-mid: #b3662c;
+  --wood-light: #e09c53;
+  --wood-cream: #fff6df;
+  --wood-cream-border: #d9a760;
+
+  --gold-bright: #ffe45e;
+  --gold-mid: #f7b519;
+  --gold-deep: #c97706;
+
+  --green-top: #7ee336;
+  --green-mid: #40b81d;
+  --green-deep: #207a0c;
+  --green-outline: #134a08;
+
+  --coral-top: #ff8e6e;
+  --coral-mid: #ea4f3c;
+  --coral-deep: #b3261d;
+
+  --teal-top: #58e1c8;
+  --teal-mid: #1fb59b;
+  --teal-deep: #0e7a69;
+
+  --crimson-top: #ea4a3a;
+  --crimson-deep: #9c1a16;
+
+  --text-light: #fff9eb;
+  --text-dark: #431f0c;
+  --text-muted: #7a4c2a;
+
+  --shadow-cartoon: 0 5px 0 rgba(48, 19, 6, 0.72), 0 10px 22px rgba(20, 8, 2, 0.42);
+  --shadow-soft: 0 6px 18px rgba(24, 9, 2, 0.38);
+  --ease-bouncy: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index লেয়ার */
+  --z-screen: 10;
+  --z-hud: 30;
+  --z-callout: 45;
+  --z-modal: 70;
+  --z-toast: 85;
+  --z-rotate: 95;
+  --z-loading: 120;
+}
+
+/* ---------- রিসেট ও মোবাইল টাচ এরগোনমিক্স ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--text-light);
+  font-family: var(--font-bn);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- মূল গেম রুট ও স্ক্রিন সুইচিং ---------- */
+.game-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-screen);
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- কমন কার্টুন কাঠের কার্ড ও গ্লসি বাটন ---------- */
+.wood-card {
+  position: relative;
+  background: linear-gradient(180deg, #d78f46 0%, #b36629 100%);
+  border: 3.5px solid var(--wood-outline);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 232, 179, 0.45),
+    inset 0 -4px 0 rgba(76, 35, 15, 0.45),
+    0 16px 40px rgba(15, 5, 1, 0.6);
+  color: var(--text-light);
+}
+
+.glossy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 15px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(35, 12, 2, 0.65);
+  border: 3px solid var(--wood-outline);
+  overflow: hidden;
+  transition: transform 0.1s var(--ease-bouncy), filter 0.15s ease, box-shadow 0.1s ease;
+}
+
+/* উপরের গ্লসি হাইলাইট শাইন */
+.glossy-btn::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  right: 6px;
+  height: 44%;
+  border-radius: 10px 10px 16px 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+.glossy-btn:active {
+  transform: translateY(3px) scale(0.96);
+  filter: brightness(0.96);
+}
+
+.btn-green {
+  background: linear-gradient(180deg, var(--green-top) 0%, var(--green-mid) 56%, var(--green-deep) 100%);
+  border-color: var(--green-outline);
+  box-shadow:
+    inset 0 -3px 0 rgba(14, 62, 5, 0.45),
+    0 5px 0 var(--green-outline),
+    0 10px 22px rgba(12, 42, 6, 0.45);
+}
+
+.btn-green:active {
+  box-shadow: 0 2px 0 var(--green-outline), 0 4px 10px rgba(12, 42, 6, 0.4);
+}
+
+.btn-wood {
+  background: linear-gradient(180deg, #e5a358 0%, #bf722f 58%, #8f4b1a 100%);
+  border-color: var(--wood-outline);
+  box-shadow:
+    inset 0 -3px 0 rgba(68, 28, 10, 0.45),
+    0 4px 0 var(--wood-outline),
+    0 8px 18px rgba(24, 9, 2, 0.38);
+}
+
+.btn-wood:active {
+  box-shadow: 0 1px 0 var(--wood-outline);
+}
+
+.btn-wood-sm {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14px;
+  background: linear-gradient(180deg, #b8733d 0%, #83451d 100%);
+  border-color: var(--wood-outline);
+  box-shadow: 0 3px 0 var(--wood-outline);
+}
+
+.btn-amber {
+  background: linear-gradient(180deg, #ffe055 0%, #f5a616 58%, #c96f08 100%);
+  border-color: var(--wood-outline);
+  color: #3d1806;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 -3px 0 rgba(133, 62, 4, 0.42),
+    0 4px 0 var(--wood-outline),
+    0 8px 18px rgba(24, 9, 2, 0.35);
+}
+
+.wood-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wood-cream);
+  background: linear-gradient(180deg, #e09c52 0%, #b56627 60%, #854316 100%);
+  border: 2.5px solid var(--wood-outline);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 236, 189, 0.5),
+    0 3px 0 var(--wood-outline),
+    0 6px 14px rgba(18, 6, 1, 0.4);
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.wood-icon-btn svg {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 1.5px 0 rgba(48, 19, 6, 0.65));
+}
+
+.wood-icon-btn:active {
+  transform: translateY(2px) scale(0.94);
+  box-shadow: 0 1px 0 var(--wood-outline);
+}
+
+.wood-icon-btn.is-muted {
+  filter: grayscale(0.45) brightness(0.78);
+}
+
+.wood-icon-btn.is-active {
+  background: linear-gradient(180deg, #ffe264 0%, #f09e14 100%);
+  color: #421a06;
+}
+
+/* সোনালি কয়েন ও মিষ্টির হাঁড়ি কাউন্টার পিল */
+.stat-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(133, 68, 28, 0.94) 0%, rgba(86, 40, 15, 0.96) 100%);
+  border: 2.5px solid var(--wood-outline);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 156, 0.35),
+    0 3px 0 var(--wood-outline),
+    0 6px 14px rgba(18, 6, 1, 0.38);
+}
+
+.coin-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #6b3500;
+  background: radial-gradient(circle at 32% 30%, #fff6a8 0%, #facc15 48%, #d97706 100%);
+  border: 2px solid #78350f;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.7);
+}
+
+.pot-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f59e0b;
+  background: radial-gradient(circle at 35% 30%, #633015, #381808);
+  border: 2px solid #d9822b;
+}
+
+.pot-badge svg {
+  width: 19px;
+  height: 19px;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--wood-cream);
+  text-shadow: 0 2px 0 rgba(48, 19, 6, 0.8);
+  font-variant-numeric: tabular-nums;
+  min-width: 26px;
+  text-align: right;
+}
+
+.stat-coins.pop,
+.stat-pots.pop {
+  animation: statPop 0.28s var(--ease-bouncy);
+}
+
+.heist-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff6db;
+  background: linear-gradient(180deg, rgba(164, 72, 26, 0.94), rgba(105, 41, 14, 0.96));
+  border: 2px solid var(--wood-outline);
+  box-shadow: 0 3px 0 var(--wood-outline), 0 6px 14px rgba(18, 6, 1, 0.35);
+  text-shadow: 0 1.5px 0 rgba(48, 19, 6, 0.75);
+}
+
+/* =========================================================
+   ১. ফোন রোটেট (Portrait -> Landscape) ওভারলে
+   ========================================================= */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-rotate);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 30%, rgba(92, 41, 18, 0.95) 0%, rgba(28, 12, 5, 0.98) 72%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .rotate-overlay:not(.is-dismissed) {
+    display: flex;
+  }
+}
+
+.rotate-card {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  padding: 26px 22px;
+}
+
+.rotate-phone-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 3px 0 rgba(64, 24, 6, 0.7));
+  animation: phoneTilt 2.1s ease-in-out infinite;
+}
+
+.rotate-phone-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rotate-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: #fff7e2;
+  text-shadow: 0 2px 0 rgba(58, 22, 6, 0.8);
+  margin-bottom: 8px;
+}
+
+.rotate-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #fde8c5;
+  margin-bottom: 18px;
+}
+
+.rotate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* =========================================================
+   ২. লোডিং স্ক্রিন
+   ========================================================= */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, #693014 0%, #241007 75%);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  padding: 26px 22px;
+}
+
+.loader-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a1e07;
+  background: linear-gradient(180deg, #ffe775, #f5b41d);
+  border: 2px solid var(--wood-outline);
+  margin-bottom: 10px;
+}
+
+.loader-title {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  color: var(--gold-bright);
+  -webkit-text-stroke: 2px var(--wood-outline);
+  text-shadow: 0 5px 0 var(--wood-outline);
+  transform: rotate(-3deg);
+  margin-bottom: 6px;
+}
+
+.loader-sub {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ffe4b5;
+  text-shadow: 0 1.5px 0 var(--wood-outline);
+  margin-bottom: 16px;
+}
+
+.loader-bar-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  padding: 2px;
+  background: #421d0b;
+  border: 2px solid #2b1005;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24 0%, #7ee336 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  transition: width 0.25s var(--ease-snappy);
+}
+
+.loader-status {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fde9c7;
+}
+
+/* =========================================================
+   ৩. স্ক্রিন ক: টাইটেল ও লবি (কনসেপ্ট ছবির হুবহু লেআউট)
+   ========================================================= */
+.title-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(35, 14, 5, 0.36) 0%, transparent 24%, transparent 72%, rgba(28, 11, 4, 0.58) 100%);
+}
+
+.title-top-bar {
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  left: calc(var(--safe-left) + 14px);
+  right: calc(var(--safe-right) + 14px);
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.title-logo-wrap {
+  pointer-events: auto;
+  width: clamp(185px, 28vw, 310px);
+  animation: logoFloat 3.4s ease-in-out infinite;
+}
+
+.title-logo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(32, 10, 2, 0.52));
+}
+
+.hud-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  pointer-events: auto;
+}
+
+.title-bottom-bar {
+  position: absolute;
+  left: calc(var(--safe-left) + 16px);
+  right: calc(var(--safe-right) + 16px);
+  bottom: calc(var(--safe-bottom) + 14px);
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.title-left-cluster,
+.title-right-cluster {
+  pointer-events: auto;
+}
+
+.title-left-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mission-box {
+  width: clamp(180px, 24vw, 240px);
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(133, 68, 28, 0.94), rgba(84, 38, 13, 0.96));
+  border: 2.5px solid var(--wood-outline);
+  box-shadow: 0 4px 0 var(--wood-outline), 0 8px 16px rgba(18, 6, 1, 0.42);
+}
+
+.mission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.mission-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--gold-bright);
+  text-shadow: 0 1.5px 0 rgba(45, 16, 4, 0.8);
+}
+
+.mission-progress-txt {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wood-cream);
+}
+
+.mission-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #3d1b0a;
+  border: 1.5px solid #260f04;
+  overflow: hidden;
+}
+
+.mission-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #f59e0b);
+  transition: width 0.35s var(--ease-snappy);
+}
+
+.title-right-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.btn-play-main {
+  min-width: 162px;
+  min-height: 62px;
+  padding: 12px 28px;
+  border-radius: 18px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  animation: playPulse 2.2s ease-in-out infinite;
+}
+
+.btn-play-main svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 0 rgba(16, 56, 6, 0.65));
+}
+
+/* =========================================================
+   ৪. স্ক্রিন খ: লাইভ গেমপ্লে (ক্যানভাস + HUD + টাচ বাটন)
+   ========================================================= */
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  z-index: 1;
+}
+
+.game-hud-top {
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  left: calc(var(--safe-left) + 14px);
+  right: calc(var(--safe-right) + 14px);
+  z-index: var(--z-hud);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.game-hud-left,
+.game-hud-center,
+.game-hud-right {
+  pointer-events: auto;
+}
+
+.game-hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hud-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-hud-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.game-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* x3 COMBO! ফায়ারি ব্যাজ */
+.combo-badge {
+  padding: 5px 14px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #fff8a8;
+  background: linear-gradient(180deg, #ff7a18 0%, #e52e16 100%);
+  border: 2.5px solid #591105;
+  text-shadow: 0 2px 0 #591105;
+  box-shadow: 0 4px 0 #591105, 0 8px 18px rgba(229, 46, 22, 0.5);
+  transform: rotate(-4deg);
+  animation: comboPop 0.35s var(--ease-bouncy);
+}
+
+/* ফেজ ১: স্টিলথ আই মিটার (কনসেপ্ট ছবির মতো) */
+.stealth-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c27636, #7d4117);
+  border: 3px solid var(--wood-outline);
+  box-shadow: 0 4px 0 var(--wood-outline), 0 8px 18px rgba(24, 9, 2, 0.42);
+}
+
+.stealth-eye-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wood-outline);
+  background: radial-gradient(circle at 35% 30%, #fffdf5, #f5d38c);
+  border: 2.5px solid var(--wood-outline);
+}
+
+.stealth-eye-badge svg {
+  width: 21px;
+  height: 21px;
+}
+
+.stealth-bar-shell {
+  width: clamp(110px, 22vw, 210px);
+  height: 16px;
+  border-radius: 999px;
+  background: #3d1b0a;
+  border: 2px solid #260f04;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.stealth-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ade80 0%, #facc15 55%, #ef4444 100%);
+  transition: width 0.08s linear;
+}
+
+.stealth-status-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff6db;
+  text-shadow: 0 1.5px 0 rgba(48, 19, 6, 0.8);
+  white-space: nowrap;
+}
+
+.stealth-gauge.is-hidden-safe {
+  border-color: #0e7a69;
+  box-shadow: 0 0 16px rgba(31, 181, 155, 0.55), 0 4px 0 #0a5246;
+}
+
+.stealth-gauge.is-danger {
+  animation: dangerPulse 0.45s ease-in-out infinite;
+}
+
+/* ফেজ ২: চেজ প্রগ্রেস বার (দোকানদার -> প্লেয়ার -> ফিনিশ ফ্ল্যাগ) */
+.chase-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(133, 68, 28, 0.94), rgba(82, 37, 13, 0.96));
+  border: 2.5px solid var(--wood-outline);
+  box-shadow: 0 4px 0 var(--wood-outline), 0 8px 18px rgba(18, 6, 1, 0.4);
+}
+
+.chase-track {
+  position: relative;
+  width: clamp(160px, 32vw, 310px);
+  height: 14px;
+  border-radius: 999px;
+  background: #3d1b0a;
+  border: 2px solid #240d03;
+}
+
+.chase-track-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+}
+
+.chase-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  border: 2.5px solid var(--wood-outline);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+  transition: left 0.08s linear;
+}
+
+.marker-chaser {
+  background: linear-gradient(180deg, #ff7b6b, #d9261c);
+  z-index: 2;
+}
+
+.marker-hero {
+  background: linear-gradient(180deg, #ffe264, #1fb59b);
+  z-index: 3;
+}
+
+.chase-flag-badge {
+  font-size: 20px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+/* নাটকীয় কমেডি কলআউট ("ধর ধর! পালাও!") */
+.phase-callout {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-callout);
+  padding: 10px 24px;
+  border-radius: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4.2vw, 34px);
+  font-weight: 700;
+  text-align: center;
+  color: #fffbe0;
+  background: linear-gradient(180deg, #ff6b2b 0%, #c81d18 100%);
+  border: 3.5px solid #4c1106;
+  text-shadow: 0 3px 0 #4c1106;
+  box-shadow: 0 6px 0 #4c1106, 0 14px 32px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: calloutPop 0.32s var(--ease-bouncy);
+}
+
+/* ---------- নিচের ল্যান্ডস্কেপ টাচ কন্ট্রোল ---------- */
+.controls-bar {
+  position: absolute;
+  left: calc(var(--safe-left) + 16px);
+  right: calc(var(--safe-right) + 16px);
+  bottom: calc(var(--safe-bottom) + 12px);
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.ctrl-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.stealth-hint-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff6db;
+  background: rgba(58, 26, 10, 0.84);
+  border: 2px solid rgba(247, 181, 25, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-align: center;
+  max-width: 44vw;
+  pointer-events: none;
+}
+
+/* গোল টাচ কন্ট্রোল বাটন (কনসেপ্ট ছবির মতো) */
+.touch-circle {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #ffffff;
+  text-shadow: 0 1.5px 2px rgba(35, 12, 2, 0.78);
+  touch-action: none;
+  overflow: hidden;
+  transition: transform 0.08s ease, filter 0.12s ease, box-shadow 0.1s ease;
+}
+
+.touch-circle::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 12%;
+  right: 12%;
+  height: 40%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.02));
+  pointer-events: none;
+}
+
+.touch-circle svg {
+  width: 27px;
+  height: 27px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 1.5px 1px rgba(35, 12, 2, 0.6));
+}
+
+.touch-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1;
+}
+
+.touch-circle:active,
+.touch-circle.is-pressed {
+  transform: scale(0.91);
+  filter: brightness(1.08);
+}
+
+/* ফেজ ১: বাম-ডান স্নিক তীর */
+.btn-arrow {
+  width: 66px;
+  height: 66px;
+  background: linear-gradient(180deg, rgba(242, 185, 102, 0.92), rgba(188, 110, 44, 0.94));
+  border: 3px solid var(--wood-outline);
+  box-shadow: 0 4px 0 var(--wood-outline), 0 8px 18px rgba(24, 9, 2, 0.42);
+}
+
+.btn-arrow svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* ফেজ ১: GRAB (কোরাল লাল) ও HIDE (টিল সবুজ) */
+.btn-grab {
+  width: 76px;
+  height: 76px;
+  background: linear-gradient(180deg, var(--coral-top) 0%, var(--coral-mid) 58%, var(--coral-deep) 100%);
+  border: 3px solid #6b150d;
+  box-shadow: 0 5px 0 #6b150d, 0 10px 22px rgba(107, 21, 13, 0.45);
+}
+
+.btn-grab.is-ready {
+  animation: grabGlow 0.9s ease-in-out infinite;
+}
+
+.btn-hide {
+  width: 76px;
+  height: 76px;
+  background: linear-gradient(180deg, var(--teal-top) 0%, var(--teal-mid) 58%, var(--teal-deep) 100%);
+  border: 3px solid #094f44;
+  box-shadow: 0 5px 0 #094f44, 0 10px 22px rgba(9, 79, 68, 0.45);
+}
+
+.btn-hide.is-active {
+  box-shadow: 0 0 20px rgba(88, 225, 200, 0.8), 0 3px 0 #094f44;
+  filter: brightness(1.12);
+}
+
+/* ফেজ ২: ট্রান্সলুসেন্ট গ্লাস SLIDE / DASH / JUMP ও সোনালি PRANK */
+.btn-glass {
+  background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.36), rgba(34, 24, 18, 0.48));
+  border: 3px solid rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 5px 0 rgba(25, 12, 5, 0.55), 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-glass:active,
+.btn-glass.is-pressed {
+  background: radial-gradient(circle at 35% 25%, rgba(255, 242, 166, 0.55), rgba(245, 158, 11, 0.45));
+  border-color: var(--gold-bright);
+}
+
+.btn-jump {
+  width: 76px;
+  height: 76px;
+}
+
+.btn-dash .cooldown-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: rgba(15, 23, 42, 0.58);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-prank {
+  width: 80px;
+  height: 80px;
+  overflow: visible;
+  background: radial-gradient(circle at 35% 25%, #fff59d 0%, #facc15 55%, #d97706 100%);
+  color: #4d1e04;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  border: 3.5px solid #fff7cc;
+  box-shadow:
+    0 0 22px rgba(250, 204, 21, 0.68),
+    0 5px 0 #7a3e06,
+    0 10px 22px rgba(20, 8, 2, 0.45);
+}
+
+.btn-prank.is-empty {
+  filter: grayscale(0.75) brightness(0.7);
+  box-shadow: 0 4px 0 #3f2208;
+}
+
+.prank-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 5;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ff5f49, #c41c16);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   ৫. স্ক্রিন গ: সেফ হাউস ও প্র্যাঙ্ক শপ (কনসেপ্ট ছবির মতো)
+   ========================================================= */
+.safehouse-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(25, 11, 5, 0.12) 48%, rgba(25, 11, 5, 0.48) 100%);
+}
+
+.safehouse-top-bar {
+  position: absolute;
+  top: calc(var(--safe-top) + 10px);
+  left: calc(var(--safe-left) + 14px);
+  right: calc(var(--safe-right) + 14px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.safehouse-body {
+  position: absolute;
+  inset: calc(var(--safe-top) + 56px) calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 74px) calc(var(--safe-left) + 16px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.safehouse-left-space {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-bottom: 4px;
+}
+
+.safehouse-tag {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #fff6db;
+  background: linear-gradient(180deg, rgba(164, 96, 40, 0.94), rgba(99, 49, 17, 0.96));
+  border: 2.5px solid var(--wood-outline);
+  box-shadow: 0 3px 0 var(--wood-outline);
+}
+
+/* PRANK SHOP কাঠের বোর্ড প্যানেল */
+.prank-shop-panel {
+  pointer-events: auto;
+  position: relative;
+  width: clamp(290px, 42vw, 410px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 14px 14px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #d78f45 0%, #ad6124 100%);
+  border: 3.5px solid var(--wood-outline);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 232, 179, 0.5),
+    inset 0 -4px 0 rgba(76, 35, 15, 0.5),
+    0 12px 32px rgba(15, 5, 1, 0.55);
+}
+
+.shop-ribbon {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 24px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: #fff8dc;
+  background: linear-gradient(180deg, var(--crimson-top) 0%, var(--crimson-deep) 100%);
+  border: 3px solid var(--wood-outline);
+  text-shadow: 0 2px 0 #570b08;
+  box-shadow: 0 4px 0 var(--wood-outline);
+}
+
+.shop-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+/* প্রতিটি আপগ্রেড কার্ড (SLIP TRAP, CHILI SMOKE, TURBO DASH) */
+.shop-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffaf0 0%, #fae7c5 100%);
+  border: 2.5px solid var(--wood-cream-border);
+  box-shadow: 0 3px 0 rgba(105, 52, 16, 0.4);
+  color: var(--text-dark);
+}
+
+.shop-card-icon {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #f5c15d);
+  border: 2px solid #c98532;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+.shop-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-card-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+
+.shop-card-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+  margin-top: 1px;
+}
+
+.shop-card-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.shop-card-stars .st-on {
+  color: #f59e0b;
+  text-shadow: 0 1px 0 #78350f;
+}
+
+.shop-card-stars .st-off {
+  color: #d6c3a5;
+}
+
+.shop-buy-btn {
+  flex-shrink: 0;
+  min-width: 82px;
+  min-height: 44px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #522004;
+  background: linear-gradient(180deg, #ffe76e 0%, #f5a616 100%);
+  border: 2.5px solid #78350f;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 3px 0 #78350f;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.shop-buy-btn:active {
+  transform: translateY(2px) scale(0.95);
+  box-shadow: 0 1px 0 #78350f;
+}
+
+.shop-buy-btn.is-locked {
+  background: linear-gradient(180deg, #e5d8c3, #c4b299);
+  color: #6b5741;
+  border-color: #7d674f;
+  box-shadow: 0 2px 0 #7d674f;
+}
+
+.shop-buy-btn.is-max {
+  background: linear-gradient(180deg, #6ee7b7, #10b981);
+  color: #052e16;
+  border-color: #065f46;
+  box-shadow: 0 2px 0 #065f46;
+}
+
+.safehouse-bottom-bar {
+  position: absolute;
+  right: calc(var(--safe-right) + 16px);
+  bottom: calc(var(--safe-bottom) + 12px);
+  z-index: 6;
+}
+
+.btn-next-heist {
+  min-width: 190px;
+  min-height: 54px;
+  padding: 10px 24px;
+  font-size: 20px;
+}
+
+.btn-next-heist svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================================
+   ৬. মডাল ও টোস্ট (পজ, রেজাল্ট কার্ড, খেলার নিয়ম)
+   ========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 9, 2, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 410px;
+  max-height: 90dvh;
+  padding: 34px 20px 20px;
+  text-align: center;
+  overflow-y: auto;
+  animation: sheetPop 0.25s var(--ease-bouncy);
+}
+
+.guide-card {
+  max-width: 510px;
+}
+
+.result-card {
+  max-width: 440px;
+}
+
+.modal-ribbon {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 22px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff8dc;
+  background: linear-gradient(180deg, var(--crimson-top) 0%, var(--crimson-deep) 100%);
+  border: 3px solid var(--wood-outline);
+  text-shadow: 0 2px 0 #570b08;
+  box-shadow: 0 4px 0 var(--wood-outline);
+}
+
+.modal-desc {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff6df;
+  line-height: 1.45;
+  margin-bottom: 14px;
+  text-shadow: 0 1.5px 0 rgba(58, 22, 6, 0.7);
+}
+
+.modal-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* রেজাল্ট স্টার ও স্ট্যাটস */
+.result-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 2px 0 8px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.result-stars .star {
+  color: rgba(58, 22, 6, 0.45);
+  transition: transform 0.3s var(--ease-bouncy), color 0.25s ease;
+}
+
+.result-stars .star.earned {
+  color: var(--gold-bright);
+  text-shadow: 0 3px 0 #78350f, 0 0 16px rgba(255, 228, 94, 0.75);
+  transform: scale(1.1);
+}
+
+.result-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.res-stat-box {
+  padding: 9px 6px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fff9ec, #f8e3be);
+  border: 2px solid var(--wood-cream-border);
+  color: var(--text-dark);
+}
+
+.res-stat-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.res-stat-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: #7c2d12;
+  margin-top: 2px;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.result-actions .glossy-btn {
+  flex: 1 1 120px;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+
+/* খেলার নিয়ম ধাপসমূহ */
+.guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, #fffaf0, #f7e4c1);
+  border: 2px solid var(--wood-cream-border);
+}
+
+.guide-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--coral-top), var(--coral-deep));
+  border: 2px solid var(--wood-outline);
+}
+
+.guide-keys {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffe8c2;
+  margin-bottom: 12px;
+}
+
+/* টোস্ট নোটিফিকেশন */
+.toast {
+  position: fixed;
+  top: calc(var(--safe-top) + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  max-width: min(86vw, 400px);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff9eb;
+  background: linear-gradient(180deg, rgba(122, 54, 20, 0.96), rgba(66, 26, 9, 0.98));
+  border: 2.5px solid var(--gold-mid);
+  box-shadow: 0 8px 22px rgba(15, 5, 1, 0.55);
+  pointer-events: none;
+  animation: toastIn 0.22s var(--ease-bouncy);
+}
+
+/* =========================================================
+   ৭. মোবাইল ল্যান্ডস্কেপ অপটিমাইজেশন (কম উচ্চতা: যেমন 851x393)
+   ========================================================= */
+@media (max-height: 450px) and (orientation: landscape) {
+  .title-top-bar {
+    top: calc(var(--safe-top) + 8px);
+  }
+
+  .title-logo-wrap {
+    width: clamp(165px, 24vw, 240px);
+  }
+
+  .stat-pill {
+    height: 36px;
+    padding: 0 11px 0 5px;
+  }
+
+  .coin-badge,
+  .pot-badge {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  .stat-num {
+    font-size: 15px;
+  }
+
+  .wood-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-play-main {
+    min-width: 142px;
+    min-height: 54px;
+    font-size: 22px;
+    padding: 8px 22px;
+  }
+
+  .touch-circle {
+    width: 64px;
+    height: 64px;
+  }
+
+  .btn-arrow {
+    width: 60px;
+    height: 60px;
+  }
+
+  .btn-grab,
+  .btn-hide,
+  .btn-jump {
+    width: 68px;
+    height: 68px;
+  }
+
+  .btn-prank {
+    width: 72px;
+    height: 72px;
+  }
+
+  .touch-circle svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .stealth-hint-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .safehouse-body {
+    inset: calc(var(--safe-top) + 50px) calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 64px) calc(var(--safe-left) + 14px);
+  }
+
+  .prank-shop-panel {
+    width: clamp(275px, 44vw, 370px);
+    padding: 22px 10px 10px;
+  }
+
+  .shop-ribbon {
+    font-size: 15px;
+    padding: 4px 18px;
+    top: -15px;
+  }
+
+  .shop-card {
+    padding: 6px 8px;
+    gap: 8px;
+  }
+
+  .shop-card-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+  }
+
+  .shop-card-title {
+    font-size: 13px;
+  }
+
+  .shop-buy-btn {
+    min-width: 74px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  .btn-next-heist {
+    min-width: 164px;
+    min-height: 46px;
+    font-size: 17px;
+  }
+
+  .modal-card {
+    padding: 26px 16px 14px;
+  }
+
+  .result-stars {
+    font-size: 28px;
+  }
+}
+
+/* ---------- পোর্ট্রেট ফলব্যাক (যদি ইউজার "এভাবেই খেলব" চাপেন) ---------- */
+@media (orientation: portrait) and (max-width: 760px) {
+  .title-top-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .title-logo-wrap {
+    width: min(72vw, 270px);
+  }
+
+  .title-bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .title-left-cluster {
+    align-items: center;
+  }
+
+  .mission-box {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .title-right-cluster {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .game-hud-top {
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+  }
+
+  .game-hud-center {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .stealth-hint-pill {
+    display: none;
+  }
+
+  .safehouse-body {
+    flex-direction: column;
+    justify-content: flex-end;
+    inset: calc(var(--safe-top) + 60px) 14px calc(var(--safe-bottom) + 74px) 14px;
+  }
+
+  .safehouse-left-space {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .prank-shop-panel {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .safehouse-bottom-bar {
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   ৮. কার্টুন অ্যানিমেশন কি-ফ্রেমস
+   ========================================================= */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@keyframes playPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes phoneTilt {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 65% { transform: rotate(-90deg); }
+}
+
+@keyframes grabGlow {
+  0%, 100% { box-shadow: 0 5px 0 #6b150d, 0 0 12px rgba(255, 228, 94, 0.5); transform: scale(1); }
+  50% { box-shadow: 0 5px 0 #6b150d, 0 0 26px rgba(255, 228, 94, 0.95); transform: scale(1.06); }
+}
+
+@keyframes dangerPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(239, 68, 68, 0), 0 4px 0 var(--wood-outline); }
+  50% { transform: scale(1.04); box-shadow: 0 0 22px rgba(239, 68, 68, 0.85), 0 4px 0 var(--wood-outline); }
+}
+
+@keyframes comboPop {
+  0% { transform: scale(0.55) rotate(-10deg); }
+  70% { transform: scale(1.12) rotate(-3deg); }
+  100% { transform: scale(1) rotate(-4deg); }
+}
+
+@keyframes statPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+
+@keyframes calloutPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5) rotate(-6deg); }
+  65% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(2deg); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-1deg); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, -10px) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheetPop {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
